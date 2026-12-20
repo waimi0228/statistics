@@ -1,0 +1,119 @@
+---
+title: "作業一:習題 3.48"
+date: '2022-03-17'
+output: 
+  html_document:
+    highlight: pygment
+    pdf_document: default
+---
+### #題目3.48
+### The gross domestic product (GDP) is the sum total of the economic output of a country. It is an important measure of the wealth of a country.The GDP of the United States from 1935 to 2015 is stored in the file.
+### 國內生產總值（GDP）是一個國家經濟產出的總和。它是衡量一個國家財富的重要指標。文件中存儲了美國 1935 年到 2015 年的 GDP。
+
+### A.Draw a line chart of the GDP. 畫出GDP的折線圖。
+
+```{r class.source=c("numCode","r","numberLines")}
+library(readr)
+gdp <- read_csv("gdp.csv")#讀檔
+library("ggplot2") #安裝套件
+library(ggplot2) #安裝套件
+ggplot(data = gdp,aes(x=Year,y=GDP,group=1))+#X軸為年，Y軸為GDP
+geom_line()+geom_point()+#畫線和點
+  xlab('Year')+ylab('名目GDP')+ #X和Y加標題
+  scale_x_continuous(breaks = seq(1935,2015,by = 10))+#X軸範圍
+  scale_y_continuous(breaks = seq(50,18000,by = 1000))#Y軸範圍
+```
+
+
+
+
+### B.Adjust the GDP for inflation and draw line chart of the adjusted GDP. 根據通貨膨脹調整 GDP 並繪製調整後 GDP 的折線圖。
+
+
+    通貨膨脹率=(今年CPI-去年CPI)/去年CPI*100%
+
+####  先用CPI（消費者物價指數）算出通貨膨脹率
+
+```{r class.source=c("numCode","r","numberLines")}
+ggplot(data = gdp,aes(x=Year,y=Inflationrate,group=1))+#X軸為年，Y軸為通貨膨脹率
+  geom_line()+geom_point()+#畫線和點
+  xlab('Year')+ylab('Inflation rate')+ #X和Y加標題
+  scale_x_continuous(breaks = seq(1935,2015,by = 5))+#X軸範圍
+  scale_y_continuous(breaks = seq(-10,20,by = 5))#Y軸範圍
+```
+
+
+    
+    實質GDP=名目GDP/(1+通貨膨脹率%)
+    
+####  再用通貨膨脹率算出實質GDP    
+
+```{r class.source=c("numCode","r","numberLines")}
+ggplot(data = gdp, aes(x=Year,y=Real,group=1))+#X軸為年，Y軸為實質GDP
+  geom_line()+geom_point()+#畫線和點
+  geom_path()+xlab('Year')+ylab('實質GDP')+ #X和Y加標題
+  scale_x_continuous(breaks = seq(1935,2015,by = 5))+#X軸範圍
+  scale_y_continuous(breaks = seq(0,20000,by = 1000))#Y軸範圍
+                                                                                                        
+```
+
+
+
+#### 最後將名目GDP和實質GDP結合，紅色的是實質GDP
+
+```{r class.source=c("numCode","r","numberLines")}
+
+ggplot(gdp, aes(x=Year,y=GDP,group=1))+ #X軸為年，Y軸為GDP
+  geom_line(aes(y=GDP,group=1))+ #畫第一條名目GDP
+  geom_line(aes(y=Real,group=1,col="red"))+ #畫第二條實質GDP
+  geom_point()+ #畫點
+  scale_x_continuous(breaks = seq(1935,2015,by = 10))+#X軸範圍
+  scale_y_continuous(breaks = seq(50,18000,by = 1000))#Y軸範圍
+```
+
+
+
+
+![](D:/GDP JPG.jpg)
+
+
+```{r class.source=c("numCode","r","numberLines")}
+library(readr)
+goods <- read_csv("goods.csv")
+library(ggplot2)
+data=goods
+count=1
+p = ggplot(data,aes(year,equipment))
+p=p+geom_point()  
+# 修稿點的大小
+p=p+geom_point(aes(size=1))
+# 展示三維數據
+pbubble = p+geom_point(aes(size=1,color=-1*log10(year)))
+# 設置漸變色
+pr = pbubble+scale_color_gradient(low="green",high = "red")
+# 繪製p氣泡圖
+pr = pr+labs(color=expression(-log[10](year)),size="1",  
+             x="year",y="equipment",title="Pathway enrichment")
+
+pr + theme_bw()
+
+```
+
+
+
+
+
+
+### C. Briefly describe what the charts tell you. 簡要描述圖表告訴您的內容。
+
+###  圖1為美國歷年GDP的成長，由折線圖可以看出GDP每年幾乎穩定成長。
+    
+###  圖2為美國每年的通貨膨脹率，以消費者物價指數(CPI)做為計算依據，CPI指數上漲代表物價上漲，也代表有可能通貨膨脹。
+    
+###  圖3為透過通貨膨脹率計算出實質ＧＤＰ，通貨膨脹率數值越高通貨膨脹越大，ＧＤＰ也有可能會受到影響
+### 圖４為名目ＧＤＰ和實質ＧＤＰ的差距
+
+    
+    
+
+

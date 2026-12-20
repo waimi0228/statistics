@@ -1,0 +1,144 @@
+---
+title: "作業二:"
+date: '2022-03-17'
+output: 
+  html_document:
+    highlight: pygment
+    pdf_document: default
+---
+
+```{r class.source=c("numCode","r","numberLines")}
+library(readr)#讀檔
+Totals <- read_csv("TotalValue.csv")#讀檔
+library("ggplot2")#安裝套件
+library(ggplot2)#安裝套件
+ggplot(data = Totals, aes(x=year,y=Total,group=1,colour='USD(Million)'))+#X軸為年，Y軸為總值
+   geom_line()+geom_point()+#畫點和線
+   geom_smooth(formula = y~x,method ="lm",se=FALSE,size=.5,color="blue")+
+  ##加入平滑曲線，去除誤差設為直線
+   labs(title='出口總額')+
+  #加標題
+   scale_x_continuous(breaks = seq(2001,2020,by = 2))#設定X軸範圍
+```
+
+
+```{r class.source=c("numCode","r","numberLines")}
+Goods <- read_csv("Goods.csv")#讀檔
+ggplot(data = Goods, aes(x=year,y=value,colour =Goods))+#X軸為年
+  geom_line(aes(y=Equipment,col=c('Equipment')))+#設定Y軸和顏色
+  geom_point(aes(y=Equipment,col=c('Equipment')))+
+  geom_line(aes(y=Machine,col=c('Machine')))+#設定Y軸和顏色
+  geom_point(aes(y=Machine,col=c('Machine')))+
+  geom_line(aes(y=Optical,col=c('Optical')))+#設定Y軸和顏色
+  geom_point(aes(y=Optical,col=c('Optical')))+
+  geom_line(aes(y=Plastic,col=c('Plastic')))+#設定Y軸和顏色
+  geom_point(aes(y=Plastic,col=c('Plastic')))+
+  geom_line(aes(y=Fossil,col=c('Fossil')))+#設定Y軸和顏色
+  geom_point(aes(y=Fossil,col=c('Fossil')))+
+  geom_line(aes(y=Organic,col=c('Organic')))+#設定Y軸和顏色
+  geom_point(aes(y=Organic,col=c('Organic')))+
+  geom_line(aes(y=Steel,col=c('Steel')))+#設定Y軸和顏色
+  geom_point(aes(y=Steel,col=c('Steel')))+
+  geom_line(aes(y=Vehicle,col=c('Vehicle')))+#設定Y軸和顏色
+  geom_point(aes(y=Vehicle,col=c('Vehicle')))+
+  geom_line(aes(y=Products,col=c('Products')))+#設定Y軸和顏色
+  geom_point(aes(y=Products,col=c('Products')))+
+  geom_line(aes(y=Gem,col=c('Gem')))+ #設定Y軸和顏色
+  geom_point(aes(y=Gem,col=c('Gem')))+
+  geom_line(aes(y=Copper,col=c('Copper')))+ #設定Y軸和顏色
+  geom_point(aes(y=Copper,col=c('Copper')))+
+  geom_line(aes(y=Textile,col=c('Textile')))+#設定Y軸和顏色
+  geom_point(aes(y=Textile,col=c('Textile')))+
+  geom_line(aes(y=Chemical,col=c('Chemical')))+#設定Y軸和顏色
+  geom_point(aes(y=Chemical,col=c('Chemical')))+
+  geom_line(aes(y=Rubber,col=c('Rubber')))+ #設定Y軸和顏色
+  geom_point(aes(y=Rubber,col=c('Rubber')))+
+  geom_line(aes(y=Metal,col=c('Metal')))+ #設定Y軸和顏色
+  geom_point(aes(y=Metal,col=c('Metal')))+
+  labs(title='出口所得趨勢')+ #出口所得趨勢
+  scale_x_continuous(breaks = seq(2011,2020,by = 1))+#設定X軸範圍
+  scale_y_continuous(breaks = seq(0,180000,by = 30000))#設定Y軸範圍
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r class.source=c("numCode","r","numberLines")}
+library(readr)
+data <- read.csv("Goods.csv")#讀檔
+E <- mean(data$Equipment)#算出設備的平均，將E設為平均
+M <- mean(data$Machine)#算出機器的平均，將M設為平均
+O <- mean(data$Optical)#算出光學機器的平均，將O設為平均
+G <- mean(data$Gem)#算出寶石的平均，將G設為平均
+P <- mean(data$Plastic)#算出塑膠的平均，將P設為平均
+C <- mean(data$Chemical)#算出化學產品的平均，將C設為平均
+Co<- mean(data$Copper)#算出銅的平均，將E設為平均
+Pr<- mean(data$Products)#算出  的平均，將E設為平均
+Fo<- mean(data$Fossil)#算出礦物燃料的平均，將Fo設為平均
+Me<- mean(data$Metal)#算出金屬的平均，將Me設為平均
+Or<- mean(data$Organic)#算出有機化學產品的平均，將Or設為平均
+Ru<- mean(data$Rubber)#算出  的平均，將Ru設為平均
+Te<- mean(data$Textile)#算出設備的平均，將Te設為平均
+S <- mean(data$Steel)#算出卑金屬製工具的平均，將S設為平均
+V <- mean(data$Vehicle)#算出車輛及零件的平均，將V設為平均
+
+
+
+df <- c(E,M,O,G,P,C,Co,Pr,Fo,Me,Or,Ru,Te,S,V)
+ndf <- data.frame(Goods=c('Equipment','Machine','Plastic','Optical','Fossil'),average=(sort(df, decreasing = TRUE)[1:5]))  #取出出口總值較高的前五個商品
+ndf
+
+
+
+ggplot(data = ndf, aes(x = reorder(Goods,average), y = average,fill=Goods)) +
+  geom_bar(stat = "identity",width=0.5)+
+  geom_text(aes(label = average), vjust = -0.3, size = 2.5) +
+  scale_y_continuous(breaks = seq(0,180000,by = 30000))+#設定Y軸範圍
+  labs(title='十年平均出口總值')+ #加標題
+  scale_x_discrete(limits = rev) 
+
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r class.source=c("numCode","r","numberLines")}
+library(readr)
+goods <- read_csv("Rate.csv")
+library(ggplot2)
+data=goods
+p=ggplot(data,aes(Rate,Increase))
+p=p+geom_point()  # 修稿點的大小
+p=p+geom_point(aes(size=Count))# 顯示點大小數據
+pbubble = p+geom_point(aes(size=Count,color=-1*log10(Rate)))# 繪製p氣泡圖
+
+pr = pbubble+scale_color_gradient(low="green",high = "red")# 設置漸變色
+
+pr = pr+labs(color=expression(log[3]),size="Rate",  
+        x="Rate",y="Increase",title="Pathway enrichment")#設定標籤
+
+pr + theme_bw() #設定主題
+```
+
+```{r class.source=c("numCode","r","numberLines")}
+
+library(readr)
+Average <- read_csv("Average.csv")
+library("ggplot2")
+library(ggplot2)
+label_value <- paste('(', round(Average$Total1/sum(Average$Total1) * 100, 1), '%)', sep = '')
+label <- paste(Average$Country, label_value, sep = '')
+label
+ppp = ggplot(data = Average, mapping = aes(x = 'Country',y=Total1, fill = Country)) +
+  geom_bar(stat = 'identity', position = 'stack',width=1)+
+  coord_polar(theta = 'y')+
+  labs(x = '', y = '', title = '')+
+  theme(axis.text = element_blank)+
+  scale_fill_discrete(labels = label)
+
+ppp
+
+
+```
+

@@ -1,0 +1,46 @@
+---
+title: "統計作業一 9.32"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    highlight: pygment
+    pdf_document: default
+---
+
+### 題目9.32
+
+The manufacturer of cans of salmon that are sup- posed to have a net weight of 6 ounces tells you that the net weight is actually a normal random variable with a mean of 6.05 ounces and a standard devia-tion of .18 ounces. Suppose that you draw a random sample of 36 cans.
+
+假定淨重為 6 盎司的鮭魚罐頭製造商告訴您，淨重實際上是一個常態分布，平均值為 6.05 盎司，標準差為 0.18 盎司。 假設您抽取 36 個罐頭的隨機樣本。
+
+#### A. Find the probability that the mean weight of the sample is less than 5.97 weight ounces .
+
+求樣本平均重量小於 5.97 盎司的概率。
+
+$$P(Z<\frac{X-M}{\frac{sd}{\sqrt[]{n}}})$$
+```{r class.source=c("numCode","r","numberLines")}
+m=6.05 #平均值
+s=0.18/sqrt(36) #標準差
+g=5.97 
+result=pnorm((g-m)/s) #累積機率為0.0383
+print(round(result,digits=5))
+xbar <- seq(m-3*s,m+3*s,by=.001) #呈現X範圍及點與點的間隔(.001)
+y<-dnorm(xbar,mean=m,sd=s) #輸入X,mean,標準差，產生常態分佈對應的函數值
+plot(xbar,y,lwd=2,col="black") #曲線為Xbar,Y組成 , 顏色為黑色, lwd為寬度在常態分佈曲線之特定範圍下塗滿顏色
+X1 <- seq(m-3*s, g,length=200)#新的X範圍，lower與upper之間有200個等距數值
+Y1 <- dnorm(X1,mean=m,sd=s)#輸入x1,mean,標準差，產生常態分佈對應的函數值
+polygon(c(m-3*s,X1, g), c(0,Y1,0) ,col="gray")#在特定範圍內塗滿顏色(灰)
+abline(v=g,lwd=2.5,col="red")#劃記垂紅直線
+abline(v=m ,lwd=2.5,col="black") #劃記垂直線(黑)在平均值x上
+text(m ,0.004,"Mu", col = "black", adj = c(-0.25, -1))#在特定位子產生文字(“Mu”)
+text(g,0.0006, round(result,digits=5), col = "red", adj = c(-0.5,0))
+```
+
+解析:抽取 36 個罐頭樣本，小於5.97盎司的機率是0.00383
+
+#### B. Suppose your random sample of 36 cans of salmon produced a mean weight that is less than 5.97 ounces. Comment on the statement made the manufacturer.
+
+假設您的 36 罐鮭魚的隨機樣本產生的平均重量小於 5.97 盎司。對製造商的聲明發表評論。
+
+解析:製造商宣稱鮪魚罐頭的平均值為 6.05
+盎司，而測量出來真正的平均重量小於 5.97 盎司，這可能表示製造商謊稱罐頭的重量。而另一種可能是，剛好測到罕見情況，平均小於5.97盎司的機率是0.0038，這麼小的機率，可能很剛好的抽到小於平均值。

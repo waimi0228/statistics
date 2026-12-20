@@ -1,0 +1,51 @@
+---
+title: "作業二:"
+date: '2022-11-28'
+output: 
+  html_document:
+    highlight: pygment
+    pdf_document: default
+---
+
+
+
+
+```{r class.source=c("numCode","r","numberLines")}
+library("ggplot2")
+x<-seq(-20,20,length=300)#呈現X範圍及點與點的間隔
+y<-dnorm(x,mean=-2.461,sd=5.1079)#輸入x,mean,標準差，產生常態分佈對應的函數值
+plot(x,y,lwd=2,col="black")#曲線為x,y組成,顏色為黑色
+abline(v=-2.461,lwd=3,col="red")#劃記鉛直紅線在x=3上
+text(-3,0.02, "mu=-2.461", col = "red", adj = c(1, 1))#在特定位子產生文字(紅)
+x<-qnorm(0.95,mean=-2.461,sd=5.1079)#求出等於95%的x數值(4.165)
+x2<-seq(x,5,length=100)#新的X範圍，x與5之間有100個等距數值
+y<-dnorm(x2,mean=-2.461,sd=5.1079)#輸入x2,mean,標準差，產生常態分佈對應的函數值
+polygon(c(x,x2,20),c(0,y,0),col="gray")#在特定範圍內塗滿顏色(灰)
+abline(v=x,lwd=3,col="blue")#劃記鉛直藍線在x=4.165上
+text(x,0.04, "RR=4.165", col = "blue", adj = c(-.2, -1))#在特定位子產生文字(藍)
+abline(v=1.8807,lwd=3,col="#00AD44")#劃記鉛直綠線在x=3.95上
+text(3,0.03, "xbar=1.8807",lwd=3, col = "#00AD44"
+     , adj = c(1.2, -1))#在特定位子產生文字(綠)
+
+
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
